@@ -1,0 +1,132 @@
+----------------------------------------------------------------------------------
+(pass :  mysociety@123 | admin )
+1.  https://docs.djangoproject.com/en/6.0/ref/templates/builtins/
+2.   Step 1.1 — Create Project Folder    :  D:\wamp64\www\MySociety
+3.   Step 1.2 — Create Virtual Environment  : python -m venv venv
+4.   Activate  : venv\Scripts\activate
+5.   Step 1.3 — Install Django + PostgreSQL Driver  : pip install django psycopg2-binary
+6.   Step 1.4 — Create Django Project : django-admin startproject mysociety .
+7.   Step 1.5 — Install PostgreSQL  : username: postgres
+                                                             password: your_password
+                                                              port: 5432
+8. Step 1.6 — Create Database  : CREATE DATABASE mysociety_db;
+9. Step 1.7 — Configure Database in Django
+Open: mysociety/settings.py
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'mysociety_db',
+        'USER': 'postgres',
+        'PASSWORD': 'your_password',
+        'HOST': 'localhost',
+        'PORT': '5432',
+    }
+}
+10. Step 1.9 — Run Migration
+Run: python manage.py migrate 
+11. Step 1.10 — Create Superuser  : python manage.py createsuperuser
+12.  Step 1.11 — Run Server : python manage.py runserver 
+--------------------------------------------------------------------------------
+Step 2 — Create Core Architecture (Accounts + Custom User System) 
+---------------------------------------------------------------------------------
+Society admins
+Residents
+Security guards
+Accountants
+--------------------------
+Goal of Step 2
+We will create:
+✅ accounts app
+ ✅ Custom User model
+ ✅ User roles
+ ✅ Login system
+ ✅ Basic dashboard route
+ ✅ Clean project structure
+--------------------------------------------------------------------------
+Step 2.1 — Create Apps 
+python manage.py startapp accounts
+python manage.py startapp core 
+ Step 2.2 — Add Apps in settings.py  
+mysociety/settings.py
+Add inside:--------------------------------------------
+INSTALLED_APPS = [
+Add:
+'accounts',
+'core',
+------------------------------
+Step 2.3 — Create Custom User Model 
+Step 2.4 — Tell Django to Use Custom User 
+mysociety/settings.py
+Add at bottom:
+AUTH_USER_MODEL = 'accounts.User'
+
+Step 2.5 — Make Migrations 
+python manage.py makemigrations 
+python manage.py migrate 
+----------------------------------
+Goal of Step 3
+We will create:
+✅ societies app
+ ✅ Society model
+ ✅ Building model
+ ✅ Floor model
+ ✅ Flat model
+ ✅ PostgreSQL relationships
+ ✅ Django admin management
+
+Step 3.2 — Add App in settings.py 
+Step 3.3 — Create Models 
+Step 3.4 — Register Models in Admin 
+Step 3.5 — Create Migrations 
+Step 3.6 — Migrate 
+IMPORTANT ARCHITECTURE NOTE
+This structure is scalable.
+Later we can connect:
+✅ residents
+ ✅ billing
+ ✅ parking
+ ✅ complaints
+ ✅ visitors
+ ✅ payments
+to flats.
+-------------
+
+Next we will build:
+Resident Management System
+Goal of Step 4
+We will create:
+✅ Residents
+ ✅ Owner/Tenant system
+ ✅ Family members
+ ✅ Vehicle information
+ ✅ Emergency contacts
+ ✅ Flat allocation
+----
+Step 4.1 — Create residents App 
+python manage.py startapp residents
+-----------------------------------------   same process for all modules ---------
+
+Real Market Features We Can Add Later
+✅ Auto monthly bill generation
+ ✅ PDF invoice generation
+ ✅ Razorpay integration
+ ✅ WhatsApp reminders
+ ✅ Late fee automation
+ ✅ GST invoice
+ ✅ Excel reports
+ ✅ Dashboard analytics
+---------------
+Step 6 (Next)
+Next we build:
+Complaint & Ticket Management System
+Including:
+✅ complaint tickets
+ ✅ status tracking
+ ✅ staff assignment
+ ✅ priority system
+ ✅ complaint photos
+ ✅ resolution tracking
+This makes the system enterprise-level.
+
+
+
